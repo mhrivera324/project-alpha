@@ -1,5 +1,8 @@
-import "dotenv/config";
+import { config as loadEnvironment } from "dotenv";
 import { defineConfig, env } from "prisma/config";
+
+loadEnvironment({ path: ".env.local", quiet: true });
+loadEnvironment({ quiet: true });
 
 export default defineConfig({
   migrations: {

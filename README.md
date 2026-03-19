@@ -26,7 +26,7 @@ flowchart TD
 ## Local Setup
 
 1. Copy `.env.example` to `.env.local` and replace placeholder secrets.
-2. Start infrastructure with `docker-compose --env-file .env.local up -d`.
+2. Start infrastructure with `docker-compose up -d`.
 3. Generate Prisma artifacts with `pnpm prisma:generate`.
 4. Create the database schema with `pnpm prisma:push`.
 5. Start the application with `pnpm dev`.

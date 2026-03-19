@@ -1,21 +1,19 @@
-version: "3.9"
-
 services:
   postgres:
     image: postgres:16
     container_name: project-alpha-postgres
     restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_USER: ${POSTGRES_USER}
+    env_file:
+      - .env.local
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
       retries: 5
     ports:
       - "5432:5432"
+    networks:
+      - project_alpha_network
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -23,6 +21,8 @@ services:
     image: redis:latest
     container_name: project-alpha-redis
     restart: unless-stopped
+    env_file:
+      - .env.local
     command: redis-server --appendonly yes
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -31,8 +31,14 @@ services:
       retries: 5
     ports:
       - "6379:6379"
+    networks:
+      - project_alpha_network
     volumes:
       - redis_data:/data
+
+networks:
+  project_alpha_network:
+    driver: bridge
 
 volumes:
   postgres_data:
