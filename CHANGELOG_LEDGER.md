@@ -1,5 +1,7 @@
 # CHANGELOG_LEDGER
 
-## Pending Entries
+## Entries
 
-- The initial architecture commit hash will be recorded here in a dedicated ledger commit, following the project protocol.
+- Commit Hash: `c52b01638c14d94036a41af795e6010b704991c1`
+  Timestamp: `2026-03-19T03:29:47+00:00`
+  Summary: `feat: initialize project alpha architecture`
