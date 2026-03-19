@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model SystemStatus {
+  id            String   @id @default(cuid())
+  serviceName   String   @unique
+  isReachable   Boolean  @default(false)
+  summary       String
+  lastCheckedAt DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface: #f6f1e8;
+  --color-panel: rgba(14, 32, 41, 0.9);
+  --color-panel-border: rgba(255, 255, 255, 0.09);
+  --color-ink: #10242f;
+  --color-muted: #52606d;
+  --color-accent: #ff7a18;
+  --color-accent-soft: #ffe5cf;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-grid: rgba(16, 36, 47, 0.08);
+  --gradient-aurora: radial-gradient(circle at top, rgba(255, 122, 24, 0.35), transparent 38%),
+    radial-gradient(circle at right, rgba(15, 118, 110, 0.25), transparent 28%),
+    linear-gradient(135deg, #f6f1e8 0%, #f3e4cf 45%, #dceef0 100%);
+}
+
+@theme inline {
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(16, 36, 47, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 36, 47, 0.05) 1px, transparent 1px),
+    var(--gradient-aurora);
+  background-size: 100% 100%, 24px 24px, 100% 100%;
+  color: var(--color-ink);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(255, 122, 24, 0.2);
+  color: var(--color-ink);
+}
